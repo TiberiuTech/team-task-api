@@ -30,6 +30,10 @@ func main() {
 	}
 	defer db.Close()
 
+	if err := database.Migrate(ctx, db); err != nil {
+		log.Fatalf("run database migrations: %v", err)
+	}
+
 	server := &http.Server{
 		Addr:              cfg.ListenAddr,
 		Handler:           httpapi.New(db),
