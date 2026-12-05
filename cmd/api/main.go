@@ -36,7 +36,7 @@ func main() {
 
 	server := &http.Server{
 		Addr:              cfg.ListenAddr,
-		Handler:           httpapi.New(db),
+		Handler:           httpapi.New(db, []byte(cfg.JWTSecret)),
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 

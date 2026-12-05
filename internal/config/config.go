@@ -9,6 +9,7 @@ import (
 type Config struct {
 	DatabaseURL string
 	ListenAddr  string
+	JWTSecret   string
 }
 
 func Load() (Config, error) {
@@ -22,8 +23,14 @@ func Load() (Config, error) {
 		listenAddr = ":8080"
 	}
 
+	jwtSecret := os.Getenv("JWT_SECRET")
+	if len(jwtSecret) < 32 {
+		return Config{}, fmt.Errorf("JWT_SECRET must contain at least 32 characters")
+	}
+
 	return Config{
 		DatabaseURL: databaseURL,
 		ListenAddr:  listenAddr,
+		JWTSecret:   jwtSecret,
 	}, nil
 }
